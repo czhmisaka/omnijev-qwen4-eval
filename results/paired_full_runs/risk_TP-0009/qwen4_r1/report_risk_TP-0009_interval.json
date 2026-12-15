@@ -1,0 +1,109 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T03:13:22",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0009.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 0,
+    "suppressed": 0,
+    "by_code": {}
+  },
+  "pending_alerts_log": [],
+  "suspected": {
+    "n_frames": 5,
+    "n_frames_total": 20,
+    "by_code": {
+      "#14": 5
+    },
+    "by_source": {
+      "三票一致性闸": 5
+    },
+    "frames": [
+      {
+        "video_ts": 27.0,
+        "seq": 10,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "两人罐顶高处作业，已穿安全带但 lanyard 垂落未挂设。（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient"
+        ]
+      },
+      {
+        "video_ts": 36.0,
+        "seq": 13,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "登高作业，两名工人虽穿安全带但双钩未连接生命绳。（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "屋顶临边作业，穿戴安全带但未挂钩设（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 48.0,
+        "seq": 17,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "两人登高穿安全带但双钩未挂设生命绳，白绳散乱未连接（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient"
+        ]
+      },
+      {
+        "video_ts": 54.0,
+        "seq": 19,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "右侧人员穿安全带背带但双钩未挂设生命绳，于罐顶高处边缘作业。（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient"
+        ]
+      }
+    ]
+  }
+}

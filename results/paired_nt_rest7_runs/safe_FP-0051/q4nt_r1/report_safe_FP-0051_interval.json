@@ -1,0 +1,116 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T13:30:48",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/safe_FP-0051.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 6,
+    "detected": 6,
+    "errors": 0,
+    "alerts": 0,
+    "suppressed": 0,
+    "by_code": {}
+  },
+  "pending_alerts_log": [],
+  "suspected": {
+    "n_frames": 5,
+    "n_frames_total": 6,
+    "by_code": {
+      "#2": 5,
+      "#13": 1
+    },
+    "by_source": {
+      "接火设施不可判": 3,
+      "整帧动火证据闸；接火设施·火花证据不一致": 1,
+      "接火设施·火花证据不一致": 1
+    },
+    "frames": [
+      {
+        "video_ts": 0.0,
+        "seq": 1,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 3.0,
+        "seq": 2,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2正在施焊有弧光，判定为动火作业，但未佩戴防护面罩，仅戴普通安全帽，违反动火PPE规定。（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 9.0,
+        "seq": 4,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 12.0,
+        "seq": 5,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 15.0,
+        "seq": 6,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施·火花证据不一致",
+        "reason": "接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      }
+    ]
+  }
+}

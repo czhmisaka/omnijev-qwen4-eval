@@ -1,0 +1,265 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T02:26:07",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0007.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 7,
+    "suppressed": 0,
+    "by_code": {
+      "#13": 5,
+      "#2": 2
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 0.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.9,
+      "reason": "动火作业有弧光火花，施焊人员未戴防护面罩；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 12.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.92,
+      "reason": "动火施焊有弧光，作业人员未戴防护面罩及护目镜(多帧回看：风险持续存在，已确认)；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 24.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.9,
+      "reason": "施焊有弧光，戴安全帽无面罩裸眼(多帧回看：风险持续存在，已确认)；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 36.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "中",
+      "confidence": 0.86,
+      "reason": "动火施焊有火花，仅戴安全帽，未戴防护面罩及护目镜(多帧回看：风险持续存在，已确认)；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 39.0,
+      "code": "#2",
+      "riskType": "动火未做好接火措施",
+      "risk_level": "高",
+      "confidence": 0.9,
+      "reason": "动火点未做好安全接火措施：左侧有动火作业，下方及周边无任何接火盆或防火毯等接火设施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 48.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.85,
+      "reason": "施焊有弧光，戴安全帽无防护面罩(多帧回看：风险持续存在，已确认)；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 51.0,
+      "code": "#2",
+      "riskType": "动火未做好接火措施",
+      "risk_level": "高",
+      "confidence": 0.7,
+      "reason": "动火点未做好安全接火措施：左侧有焊接弧光，落点下方为裸露平台，无接火盆/毯/挡板",
+      "trigger_source": "interval",
+      "suppressed": false
+    }
+  ],
+  "suspected": {
+    "n_frames": 10,
+    "n_frames_total": 20,
+    "by_code": {
+      "#13": 1,
+      "#2": 10,
+      "#12": 1
+    },
+    "by_source": {
+      "整帧动火证据闸；接火设施·火花证据不一致": 2,
+      "接火设施证据闸": 2,
+      "接火设施不可判": 5,
+      "接火设施·火花证据不一致": 1
+    },
+    "frames": [
+      {
+        "video_ts": 3.0,
+        "seq": 2,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2施焊有弧光，face_shield=false，未戴防护面罩（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_ppe",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 6.0,
+        "seq": 3,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施证据闸",
+        "reason": "接火设施可能缺失，但本帧未见火花直接证据，不报警",
+        "gates": [
+          "persist_confirmed_spark",
+          "code2_spark_inconsistent",
+          "spark_fireguard_no_spark_evidence"
+        ]
+      },
+      {
+        "video_ts": 9.0,
+        "seq": 4,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 15.0,
+        "seq": 6,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施·火花证据不一致",
+        "reason": "接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "persist_confirmed_ppe",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 21.0,
+        "seq": 8,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 27.0,
+        "seq": 10,
+        "codes": [
+          "#12",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2正在施焊未戴护目镜；面罩unclear不判#13（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_ppe",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 33.0,
+        "seq": 12,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 54.0,
+        "seq": 19,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施证据闸",
+        "reason": "接火设施可能缺失，但本帧未见火花直接证据，不报警",
+        "gates": [
+          "persist_confirmed_spark",
+          "code2_spark_inconsistent",
+          "spark_fireguard_no_spark_evidence"
+        ]
+      },
+      {
+        "video_ts": 57.0,
+        "seq": 20,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T03:42:50",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0016.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 1,
+    "suppressed": 2,
+    "by_code": {
+      "#14": 3
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 12.0,
+      "code": "#14",
+      "riskType": "未正确使用双钩",
+      "risk_level": "高",
+      "confidence": 0.78,
+      "reason": "人#2临边无护栏，挂绳悬空未挂，双钩未挂设(多帧回看：风险持续存在，已确认)（聚合压制：window_pending(1次/0.0s)）",
+      "trigger_source": "interval",
+      "suppressed": true
+    },
+    {
+      "video_ts": 48.0,
+      "code": "#14",
+      "riskType": "未正确使用双钩",
+      "risk_level": "高",
+      "confidence": 0.78,
+      "reason": "脚手架临边登高，已穿安全带但挂钩悬空未挂设生命绳(多帧回看：风险持续存在，已确认)（聚合压制：window_pending(1次/0.0s)）",
+      "trigger_source": "interval",
+      "suppressed": true
+    },
+    {
+      "video_ts": 51.0,
+      "code": "#14",
+      "riskType": "未正确使用双钩",
+      "risk_level": "高",
+      "confidence": 0.35,
+      "reason": "双钩未规范挂设(2/3 票)(临边人员挂钩连接不清，证据不足不给结论)(多帧回看：风险持续存在，已确认)",
+      "trigger_source": "interval",
+      "suppressed": false
+    }
+  ],
+  "suspected": {
+    "n_frames": 16,
+    "n_frames_total": 20,
+    "by_code": {
+      "#14": 15,
+      "#6": 1
+    },
+    "by_source": {
+      "安全带/双钩证据不可判": 11,
+      "三票一致性闸": 3,
+      "主票孤证闸": 1,
+      "单帧 wear=false（未连续2帧）": 1
+    },
+    "frames": [
+      {
+        "video_ts": 0.0,
+        "seq": 1,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'loose', 'hand': 'unclear'}（有登高佐证，但安全带",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_harness_no_data"
+        ]
+      },
+      {
+        "video_ts": 3.0,
+        "seq": 2,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'loose', 'hand': 'unclear'}（有登高佐证，但安全带",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_harness_no_data"
+        ]
+      },
+      {
+        "video_ts": 9.0,
+        "seq": 4,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "脚手架临边作业，安全带挂绳悬空未挂设，双钩未连接（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_harness_no_data"
+        ]
+      },
+      {
+        "video_ts": 15.0,
+        "seq": 6,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 18.0,
+        "seq": 7,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "临边作业已穿安全带但挂绳悬空未挂设（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 21.0,
+        "seq": 8,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 24.0,
+        "seq": 9,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 27.0,
+        "seq": 10,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 30.0,
+        "seq": 11,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 33.0,
+        "seq": 12,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 36.0,
+        "seq": 13,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "临边无护栏作业，已穿安全带但挂绳悬空未挂设（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 39.0,
+        "seq": 14,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 42.0,
+        "seq": 15,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#14"
+        ],
+        "source": "主票孤证闸",
+        "reason": "主票判未连接，但腰胯/手部探针均不可判，证据不足以定案，标疑似待人工复核",
+        "gates": [
+          "code14_main_vote_without_probe",
+          "persist_harness_no_data"
+        ]
+      },
+      {
+        "video_ts": 54.0,
+        "seq": 19,
+        "codes": [
+          "#6"
+        ],
+        "source": "单帧 wear=false（未连续2帧）",
+        "reason": "同一人未连续两帧判未穿安全带，证据不足，降疑似待复核",
+        "gates": [
+          "forced_code6",
+          "persist_confirmed_harness",
+          "code6_force_unconfirmed"
+        ]
+      },
+      {
+        "video_ts": 57.0,
+        "seq": 20,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'loose'}（有登高佐证，但安全带",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      }
+    ]
+  }
+}

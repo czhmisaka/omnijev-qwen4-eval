@@ -1,0 +1,54 @@
+{
+  "enabled": true,
+  "disk": true,
+  "strategy": "interval",
+  "diff_interval_s": 3.0,
+  "interval_s": 3.0,
+  "tick_stat": {
+    "ticks": 6,
+    "taken": 6,
+    "skipped": 0,
+    "disk": 6
+  },
+  "ring_max": 40,
+  "ring_window_s": 60.0,
+  "ring_len": 6,
+  "disk_frames": 6,
+  "disk_dir": "/data/q4eval/paired_full_runs/safe_FP-0051/27b_r1/_base",
+  "ticks_by_time": [
+    [
+      0.0,
+      "base_00000000.jpg"
+    ],
+    [
+      3.0,
+      "base_00000030.jpg"
+    ],
+    [
+      6.0,
+      "base_00000060.jpg"
+    ],
+    [
+      9.0,
+      "base_00000090.jpg"
+    ],
+    [
+      12.0,
+      "base_00000120.jpg"
+    ],
+    [
+      15.0,
+      "base_00000150.jpg"
+    ]
+  ],
+  "gaps": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+  ],
+  "gap_median": 3.0,
+  "gap_max": 3.0,
+  "note": "每个基准 tick（含 diff 判不送检的）都留了一张图；超过 R2_BASE_RING_MAX 张删最旧（循环）"
+}

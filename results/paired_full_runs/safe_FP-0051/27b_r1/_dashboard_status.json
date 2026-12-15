@@ -1,0 +1,12 @@
+{
+  "llm_enabled": true,
+  "sam_enabled": true,
+  "pose_enabled": true,
+  "samples_total": 6,
+  "queue_depth": 0,
+  "inflight": 0,
+  "detected": 6,
+  "last_sample_ts": 15.0,
+  "frames_seq": 6,
+  "updated_at": 1796423277.063085
+}

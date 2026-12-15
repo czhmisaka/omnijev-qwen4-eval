@@ -1,0 +1,124 @@
+{
+  "enabled": true,
+  "disk": true,
+  "strategy": "interval",
+  "diff_interval_s": 3.0,
+  "interval_s": 3.0,
+  "tick_stat": {
+    "ticks": 20,
+    "taken": 20,
+    "skipped": 0,
+    "disk": 20
+  },
+  "ring_max": 40,
+  "ring_window_s": 60.0,
+  "ring_len": 20,
+  "disk_frames": 20,
+  "disk_dir": "/data/q4eval/paired_nt_rest7_runs/safe_FP-0014/q4nt_r0/_base",
+  "ticks_by_time": [
+    [
+      0.0,
+      "base_00000000.jpg"
+    ],
+    [
+      3.0,
+      "base_00000030.jpg"
+    ],
+    [
+      6.0,
+      "base_00000060.jpg"
+    ],
+    [
+      9.0,
+      "base_00000090.jpg"
+    ],
+    [
+      12.0,
+      "base_00000120.jpg"
+    ],
+    [
+      15.0,
+      "base_00000150.jpg"
+    ],
+    [
+      18.0,
+      "base_00000180.jpg"
+    ],
+    [
+      21.0,
+      "base_00000210.jpg"
+    ],
+    [
+      24.0,
+      "base_00000240.jpg"
+    ],
+    [
+      27.0,
+      "base_00000270.jpg"
+    ],
+    [
+      30.0,
+      "base_00000300.jpg"
+    ],
+    [
+      33.0,
+      "base_00000330.jpg"
+    ],
+    [
+      36.0,
+      "base_00000360.jpg"
+    ],
+    [
+      39.0,
+      "base_00000390.jpg"
+    ],
+    [
+      42.0,
+      "base_00000420.jpg"
+    ],
+    [
+      45.0,
+      "base_00000450.jpg"
+    ],
+    [
+      48.0,
+      "base_00000480.jpg"
+    ],
+    [
+      51.0,
+      "base_00000510.jpg"
+    ],
+    [
+      54.0,
+      "base_00000540.jpg"
+    ],
+    [
+      57.0,
+      "base_00000570.jpg"
+    ]
+  ],
+  "gaps": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+  ],
+  "gap_median": 3.0,
+  "gap_max": 3.0,
+  "note": "每个基准 tick（含 diff 判不送检的）都留了一张图；超过 R2_BASE_RING_MAX 张删最旧（循环）"
+}

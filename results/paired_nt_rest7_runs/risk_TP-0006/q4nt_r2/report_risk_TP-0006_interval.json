@@ -1,0 +1,269 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T13:02:17",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0006.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 5,
+    "suppressed": 0,
+    "by_code": {
+      "#13": 4,
+      "#2": 1
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 0.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "中",
+      "confidence": 0.95,
+      "reason": "动火人员正在施焊产生弧光，复核确认未佩戴防护面罩，存在灼伤风险。；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 12.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "中",
+      "confidence": 0.9,
+      "reason": "动火人#2正在施焊，产生弧光，复核显示face_shield=unclear(未佩戴防护面罩)，违反动火作业PPE规定。；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 24.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.95,
+      "reason": "动火作业人员正在气割，未佩戴防护面罩；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 36.0,
+      "code": "#2",
+      "riskType": "动火未做好接火措施",
+      "risk_level": "高",
+      "confidence": 0.9,
+      "reason": "动火点未做好安全接火措施：可见明显焊接弧光，动火点下方为格栅地面，未见接火盆或毯。",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 48.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "中",
+      "confidence": 0.95,
+      "reason": "动火作业人员正在施焊，产生弧光，但未佩戴防护面罩(多帧回看：风险持续存在，已确认)；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    }
+  ],
+  "suspected": {
+    "n_frames": 12,
+    "n_frames_total": 20,
+    "by_code": {
+      "#13": 5,
+      "#2": 12
+    },
+    "by_source": {
+      "整帧动火证据闸；接火设施·火花证据不一致": 5,
+      "接火设施不可判": 7
+    },
+    "frames": [
+      {
+        "video_ts": 3.0,
+        "seq": 2,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2正在施焊（有弧光），复核确认未佩戴防护面罩，判定违规。（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 6.0,
+        "seq": 3,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 9.0,
+        "seq": 4,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 15.0,
+        "seq": 6,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#1正在施焊（可见弧光），判定为动火作业，但未佩戴防护面罩。（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 21.0,
+        "seq": 8,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 27.0,
+        "seq": 10,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2被判定为动火作业（施焊），证据显示其戴安全帽但无防护面罩，违反动火作业PPE规定。（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 33.0,
+        "seq": 12,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 39.0,
+        "seq": 14,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2判定为动火作业（气割），复核显示face_shield=unclear且仅戴普通安全帽，未佩戴防护面罩。（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 51.0,
+        "seq": 18,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "人#2正在进行气割作业，复核确认未佩戴防护面罩，判定违规。（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 54.0,
+        "seq": 19,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      },
+      {
+        "video_ts": 57.0,
+        "seq": 20,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      }
+    ]
+  }
+}

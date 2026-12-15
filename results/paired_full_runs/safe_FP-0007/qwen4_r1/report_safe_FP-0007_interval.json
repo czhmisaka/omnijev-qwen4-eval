@@ -1,0 +1,291 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T05:17:47",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/safe_FP-0007.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 0,
+    "suppressed": 3,
+    "by_code": {
+      "#14": 3
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 0.0,
+      "code": "#14",
+      "riskType": "未正确使用双钩",
+      "risk_level": "高",
+      "confidence": 0.66,
+      "reason": "脚手架临边作业，安全带挂钩悬垂未挂设（聚合压制：window_pending(1次/0.0s)）",
+      "trigger_source": "interval",
+      "suppressed": true
+    },
+    {
+      "video_ts": 18.0,
+      "code": "#14",
+      "riskType": "未正确使用双钩",
+      "risk_level": "高",
+      "confidence": 0.72,
+      "reason": "人#2攀爬脚手架临边作业，穿安全带但挂钩未挂设连接(多帧回看：风险持续存在，已确认)（聚合压制：window_pending(1次/0.0s)）",
+      "trigger_source": "interval",
+      "suppressed": true
+    },
+    {
+      "video_ts": 57.0,
+      "code": "#14",
+      "riskType": "未正确使用双钩",
+      "risk_level": "高",
+      "confidence": 0.65,
+      "reason": "脚手架临边作业，已穿安全带但未见挂钩挂设/连接生命绳(多帧回看：风险持续存在，已确认)（聚合压制：window_pending(1次/0.0s)）",
+      "trigger_source": "interval",
+      "suppressed": true
+    }
+  ],
+  "suspected": {
+    "n_frames": 16,
+    "n_frames_total": 20,
+    "by_code": {
+      "#14": 16,
+      "#2": 1
+    },
+    "by_source": {
+      "安全带/双钩证据不可判": 12,
+      "安全带/双钩证据不可判；多帧持续性（接火设施）": 1,
+      "三票一致性闸": 2,
+      "主票孤证闸": 1
+    },
+    "frames": [
+      {
+        "video_ts": 3.0,
+        "seq": 2,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 6.0,
+        "seq": 3,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 9.0,
+        "seq": 4,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人2（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'loose'}（有登高佐证，但安全带",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 12.0,
+        "seq": 5,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'loose'}（有登高佐证，但安全带",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 15.0,
+        "seq": 6,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 24.0,
+        "seq": 9,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 27.0,
+        "seq": 10,
+        "codes": [
+          "#14",
+          "#2"
+        ],
+        "source": "安全带/双钩证据不可判；多帧持续性（接火设施）",
+        "reason": "人1（open_edge）lanyard=attached hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness",
+          "persist_revoked_spark"
+        ]
+      },
+      {
+        "video_ts": 30.0,
+        "seq": 11,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=attached hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 33.0,
+        "seq": 12,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "脚手架临边作业，已穿安全带但挂钩悬空未挂设（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 36.0,
+        "seq": 13,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 39.0,
+        "seq": 14,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'loose', 'hand': 'unclear'}（有登高佐证，但安全带",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 42.0,
+        "seq": 15,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人2（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 48.0,
+        "seq": 17,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "脚手架临边攀爬，安全带挂绳悬空未挂设（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 51.0,
+        "seq": 18,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人2（open_edge）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登高佐证，但安",
+        "gates": [
+          "code14_evidence_undecidable",
+          "persist_confirmed_harness"
+        ]
+      },
+      {
+        "video_ts": 54.0,
+        "seq": 19,
+        "codes": [
+          "#14"
+        ],
+        "source": "主票孤证闸",
+        "reason": "主票判未连接，但腰胯/手部探针均不可判，证据不足以定案，标疑似待人工复核",
+        "gates": [
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      }
+    ]
+  }
+}

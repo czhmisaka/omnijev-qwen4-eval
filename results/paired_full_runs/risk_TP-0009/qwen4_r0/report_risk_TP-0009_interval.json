@@ -1,0 +1,73 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T03:08:29",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0009.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 1,
+    "alerts": 0,
+    "suppressed": 0,
+    "by_code": {}
+  },
+  "pending_alerts_log": [],
+  "suspected": {
+    "n_frames": 2,
+    "n_frames_total": 20,
+    "by_code": {
+      "#14": 2
+    },
+    "by_source": {
+      "三票一致性闸": 2
+    },
+    "frames": [
+      {
+        "video_ts": 39.0,
+        "seq": 14,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "两人背部有安全带背带，但双钩未连接生命绳，且处于储罐顶高处作业区。（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#14"
+        ],
+        "source": "三票一致性闸",
+        "reason": "屋面临边作业，安全带已穿但绳散落未挂（证据票数不足，仅疑似不报警）",
+        "gates": [
+          "code14_votes_insufficient",
+          "code14_main_vote_without_probe",
+          "persist_confirmed_harness"
+        ]
+      }
+    ]
+  }
+}

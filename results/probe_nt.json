@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "arms": [
+      "q4nt"
+    ],
+    "rounds": 1,
+    "interval": 3.0,
+    "started": "2026-12-05 12:10:47",
+    "finished": "2026-12-05 12:11:00"
+  },
+  "clips": [
+    {
+      "id": "risk_TP-0008",
+      "exp": "confirmed",
+      "path": "/data/site-clips/clips/risk_TP-0008.mp4",
+      "runs": {
+        "q4nt": [
+          {
+            "n_frames": 3,
+            "n_ok": 3,
+            "n_risk": 0,
+            "codes": [],
+            "reason_head": [
+              "人员在平面巡检，无登高或动火作业，未识别到违规打电话行为",
+              "人员在平地巡检，无登高、动火作业，未见违规。",
+              "人员在平面通道巡检，无登高或动火作业，未检测到违规。"
+            ],
+            "prescreen_kept": 0,
+            "prescreen_total": 4,
+            "round": 0,
+            "rc": 0,
+            "wall_s": 13.8
+          }
+        ]
+      }
+    }
+  ]
+}

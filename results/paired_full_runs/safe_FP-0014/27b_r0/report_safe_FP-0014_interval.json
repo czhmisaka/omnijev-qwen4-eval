@@ -1,0 +1,71 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T06:18:18",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/safe_FP-0014.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8086/v1",
+    "llm_model": "qwen3.8-27b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 0,
+    "suppressed": 0,
+    "by_code": {}
+  },
+  "pending_alerts_log": [],
+  "suspected": {
+    "n_frames": 2,
+    "n_frames_total": 20,
+    "by_code": {
+      "#14": 2
+    },
+    "by_source": {
+      "安全带/双钩证据不可判": 2
+    },
+    "frames": [
+      {
+        "video_ts": 48.0,
+        "seq": 17,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 51.0,
+        "seq": 18,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      }
+    ]
+  }
+}

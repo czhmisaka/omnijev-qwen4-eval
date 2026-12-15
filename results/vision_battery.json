@@ -1,0 +1,46 @@
+{
+  "qwen4": {
+    "color": {
+      "ok": true,
+      "ans": "红色、蓝色",
+      "s": 0.3
+    },
+    "count": {
+      "ok": true,
+      "ans": "4",
+      "s": 0.2
+    },
+    "ocr": {
+      "ok": true,
+      "ans": "图中的英文文字是：\n\n**SAFETY FIRST**\n\n（重复出现了两次）",
+      "s": 0.4
+    },
+    "spatial": {
+      "ok": true,
+      "ans": "上方",
+      "s": 0.2
+    }
+  },
+  "27b": {
+    "color": {
+      "ok": true,
+      "ans": "红色，蓝色",
+      "s": 0.2
+    },
+    "count": {
+      "ok": true,
+      "ans": "4",
+      "s": 0.2
+    },
+    "ocr": {
+      "ok": true,
+      "ans": "SAFETY FIRST\nSAFETY FIRST",
+      "s": 0.3
+    },
+    "spatial": {
+      "ok": true,
+      "ans": "上方",
+      "s": 0.2
+    }
+  }
+}

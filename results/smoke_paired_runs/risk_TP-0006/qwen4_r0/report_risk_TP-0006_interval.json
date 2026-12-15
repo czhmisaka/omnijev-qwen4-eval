@@ -1,0 +1,91 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T01:44:25",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0006.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 3,
+    "detected": 3,
+    "errors": 0,
+    "alerts": 1,
+    "suppressed": 0,
+    "by_code": {
+      "#13": 1
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 0.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.9,
+      "reason": "施焊有弧光，戴安全帽无面罩；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    }
+  ],
+  "suspected": {
+    "n_frames": 2,
+    "n_frames_total": 3,
+    "by_code": {
+      "#13": 1,
+      "#2": 2
+    },
+    "by_source": {
+      "整帧动火证据闸；接火设施·火花证据不一致": 1,
+      "接火设施不可判": 1
+    },
+    "frames": [
+      {
+        "video_ts": 3.0,
+        "seq": 2,
+        "codes": [
+          "#13",
+          "#2"
+        ],
+        "source": "整帧动火证据闸；接火设施·火花证据不一致",
+        "reason": "气割作业未戴防护面罩，面部无遮挡（无正在动火的直接证据，不判）；接火设施缺失，但终判未见火花（或动火活动判无）⇒ 不报警，转疑似",
+        "gates": [
+          "hotwork_no_evidence_cleared",
+          "persist_confirmed_ppe",
+          "persist_confirmed_spark",
+          "code2_no_hotwork_activity"
+        ]
+      },
+      {
+        "video_ts": 6.0,
+        "seq": 3,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      }
+    ]
+  }
+}

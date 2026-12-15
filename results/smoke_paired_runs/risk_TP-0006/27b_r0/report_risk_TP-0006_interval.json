@@ -1,0 +1,83 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T01:44:59",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0006.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8086/v1",
+    "llm_model": "qwen3.8-27b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 3,
+    "detected": 3,
+    "errors": 0,
+    "alerts": 2,
+    "suppressed": 0,
+    "by_code": {
+      "#13": 2
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 0.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.95,
+      "reason": "动火作业中，焊工未佩戴防护面罩，存在弧光灼伤风险。；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    },
+    {
+      "video_ts": 3.0,
+      "code": "#13",
+      "riskType": "未戴防护面罩",
+      "risk_level": "高",
+      "confidence": 0.95,
+      "reason": "动火作业中，焊工未佩戴防护面罩，存在弧光灼伤风险。；另：动火点未见合格接火措施",
+      "trigger_source": "interval",
+      "suppressed": false
+    }
+  ],
+  "suspected": {
+    "n_frames": 1,
+    "n_frames_total": 3,
+    "by_code": {
+      "#2": 1
+    },
+    "by_source": {
+      "接火设施不可判": 1
+    },
+    "frames": [
+      {
+        "video_ts": 6.0,
+        "seq": 3,
+        "codes": [
+          "#2"
+        ],
+        "source": "接火设施不可判",
+        "reason": "动火点接火设施状态看不清，按口径不可判",
+        "gates": [
+          "code2_spark_inconsistent",
+          "spark_fireguard_undecidable"
+        ]
+      }
+    ]
+  }
+}

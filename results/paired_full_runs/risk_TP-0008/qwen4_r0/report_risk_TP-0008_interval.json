@@ -1,0 +1,198 @@
+{
+  "script": "runtime_only2/main.py",
+  "generated_at": "2026-12-05T02:46:56",
+  "strategy": "interval",
+  "mp4_path": "/data/site-clips/clips/risk_TP-0008.mp4",
+  "pipeline": "runtime_only2",
+  "config": {
+    "llm_base_url": "http://127.0.0.1:8096/v1",
+    "llm_model": "qwen4-35b-a3b",
+    "sam_api": "http://127.0.0.1:31900/segment",
+    "pose_api": "http://127.0.0.1:8001/detect",
+    "cam_id": "",
+    "detect_workers": 1,
+    "interval": 3.0,
+    "diff_interval": 3.0,
+    "spark_enabled": 1,
+    "spark_th": 0.6,
+    "spark_expand": 3.0,
+    "spark_min_side": 320,
+    "spark_code": "#2",
+    "diff_threshold": 0.01,
+    "diff_max_skip_s": 90.0,
+    "diff_static_interval_s": 10.0,
+    "max_wall_time": 0.0
+  },
+  "summary": {
+    "total_samples": 20,
+    "detected": 20,
+    "errors": 0,
+    "alerts": 1,
+    "suppressed": 0,
+    "by_code": {
+      "#6": 1
+    }
+  },
+  "pending_alerts_log": [
+    {
+      "video_ts": 48.0,
+      "code": "#6",
+      "riskType": "登高未系安全带",
+      "risk_level": "高",
+      "confidence": 0.5,
+      "reason": "未系安全带(身上无安全带织带)(攀爬笼梯挂钩区被遮挡看不清，安全带/双钩证据不足，不给结论)(多帧回看：风险持续存在，已确认)",
+      "trigger_source": "interval",
+      "suppressed": false
+    }
+  ],
+  "suspected": {
+    "n_frames": 11,
+    "n_frames_total": 20,
+    "by_code": {
+      "#14": 9,
+      "#6": 2
+    },
+    "by_source": {
+      "安全带/双钩证据不可判": 9,
+      "单帧 wear=false（未连续2帧）": 2
+    },
+    "frames": [
+      {
+        "video_ts": 18.0,
+        "seq": 7,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 27.0,
+        "seq": 10,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 30.0,
+        "seq": 11,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人2（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 33.0,
+        "seq": 12,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人1（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 36.0,
+        "seq": 13,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 39.0,
+        "seq": 14,
+        "codes": [
+          "#6"
+        ],
+        "source": "单帧 wear=false（未连续2帧）",
+        "reason": "同一人未连续两帧判未穿安全带，证据不足，降疑似待复核",
+        "gates": [
+          "forced_code6",
+          "persist_confirmed_harness",
+          "code6_force_unconfirmed"
+        ]
+      },
+      {
+        "video_ts": 42.0,
+        "seq": 15,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 45.0,
+        "seq": 16,
+        "codes": [
+          "#6"
+        ],
+        "source": "单帧 wear=false（未连续2帧）",
+        "reason": "同一人未连续两帧判未穿安全带，证据不足，降疑似待复核",
+        "gates": [
+          "forced_code6",
+          "persist_confirmed_harness",
+          "code6_force_unconfirmed"
+        ]
+      },
+      {
+        "video_ts": 51.0,
+        "seq": 18,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 54.0,
+        "seq": 19,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      },
+      {
+        "video_ts": 57.0,
+        "seq": 20,
+        "codes": [
+          "#14"
+        ],
+        "source": "安全带/双钩证据不可判",
+        "reason": "人0（climbing_ladder）lanyard=unclear hooks=unclear votes={'main': 'unclear', 'hook_zone': 'unclear', 'hand': 'unclear'}（有登",
+        "gates": [
+          "code14_evidence_undecidable"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "label": "qwen4-fp8-off",
+  "model": "qwen4-35b-a3b",
+  "base": "http://127.0.0.1:8096/v1",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "thinking": "off",
+  "started": "2026-12-05 14:18:39",
+  "gsm": [
+    {
+      "name": "case0",
+      "prompt": "一个水池有甲乙两个进水管。甲管单独注满需 6 小时，乙管单独注满需 4 小时。两管同时开，多久注满？",
+      "answer": "# 水池注水问题\n\n## 已知条件\n\n- 甲管单独注满：**6小时** → 每小时注水量 = **1/6**\n- 乙管单独注满：**4小时** → 每小时注水量 = **1/4**\n\n## 求解过程\n\n两管同时开，每小时的总注水量为：\n\n$$\\frac{1}{6} + \\frac{1}{4} = \\frac{2}{12} + \\frac{3}{12} = \\frac{5}{12}$$\n\n注满整个水池所需时间：\n\n$$T = \\frac{1}{\\dfrac{5}{12}} = \\boxed{\\dfrac{12}{5} = 2.4 \\text{ 小时}}$$\n\n即 **2小时24分钟** 注满。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 1.0328126630047336,
+      "completion_tokens": 184,
+      "truncated": false
+    },
+    {
+      "name": "case1",
+      "prompt": "小明有 48 元，买书花掉 1/3，剩下的钱买每本 8 元的笔记本，能买几本？",
+      "answer": "# 解题步骤\n\n**第一步：算买书花了多少钱**\n\n48 × 1/3 = **16 元**\n\n**第二步：算剩下多少钱**\n\n48 - 16 = **32 元**\n\n**第三步：算能买几本笔记本**\n\n32 ÷ 8 = **4 本**\n\n✅ 小明能买 **4 本**笔记本。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.5369191220961511,
+      "completion_tokens": 89,
+      "truncated": false
+    },
+    {
+      "name": "case2",
+      "prompt": "一列火车长 200 米，以 20 米/秒通过一座长 600 米的桥，从车头上桥到车尾离桥需几秒？",
+      "answer": "# 火车过桥问题\n\n## 关键分析\n\n\"从车头上桥到车尾离桥\"，火车需要行驶的总距离 = **桥长 + 车长**。\n\n这是因为：\n- 车头上桥时开始计时；\n- 车尾离开桥时结束计时，此时车头已经超出桥面一个车身的距离。\n\n## 计算\n\n$$\\text{总距离} = \\text{桥长} + \\text{车长} = 600 + 200 = 800 \\text{ 米}$$\n\n$$\\text{时间} = \\frac{\\text{总距离}}{\\text{速度}} = \\frac{800}{20} = 40 \\text{ 秒}$$\n\n**答：从车头上桥到车尾离桥需要 40 秒。**",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 1.1728659940417856,
+      "completion_tokens": 182,
+      "truncated": false
+    },
+    {
+      "name": "case3",
+      "prompt": "某商品进价 80 元，标价 120 元，打八折出售，利润率是多少？",
+      "answer": "## 解题过程\n\n**第一步：求实际售价**\n\n标价120元，打八折出售：\n\n$$120 \\times 80\\% = 96 \\text{ 元}$$\n\n**第二步：求利润额**\n\n$$96 - 80 = 16 \\text{ 元}$$\n\n**第三步：求利润率**\n\n$$\\frac{16}{80} \\times 100\\% = 20\\%$$\n\n**该商品的利润率为 20%。**",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.6702481029788032,
+      "completion_tokens": 119,
+      "truncated": false
+    },
+    {
+      "name": "case4",
+      "prompt": "一个班有 45 人，其中 60% 是女生，男生有多少人？",
+      "answer": "## 解题过程\n\n**已知条件：**\n- 班级总人数：45 人\n- 女生占比：60%\n\n**求男生人数：**\n\n男生占比 = 100% − 60% = **40%**\n\n$$男生人数 = 45 \\times 40\\% = 45 \\times 0.4 = \\boxed{18} \\text{ 人}$$",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.5607354909880087,
+      "completion_tokens": 94,
+      "truncated": false
+    },
+    {
+      "name": "case5",
+      "prompt": "甲比乙多 20%，乙比甲少百分之几？",
+      "answer": "# 乙比甲少百分之几？\n\n## 建立关系\n\n设乙为具体数值，令 **乙 = 100**。\n\n因为甲比乙多 20%，所以：\n\n$$甲 = 100 \\times (1 + 20\\%) = 120$$\n\n## 计算乙比甲少的百分比\n\n\"乙比甲少百分之几\"——**以甲为基准（分母）**：\n\n$$\\frac{甲 - 乙}{甲} = \\frac{120 - 100}{120} = \\frac{20}{120} = \\frac{1}{6} \\approx 16.7\\%$$\n\n## 结果\n\n$$\\boxed{\\text{乙比甲少 } 16\\frac{2}{3}\\%}$$\n\n> **关键点：** \"A比B多20%\"和\"B比A少20%\"是**不对等**的，因为比较的基准（分母）不同。多20%以乙为基准，而\"少多少\"则以甲为基准。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 1.364551148028113,
+      "completion_tokens": 240,
+      "truncated": false
+    },
+    {
+      "name": "case6",
+      "prompt": "三个连续奇数的和是 51，中间那个是多少？",
+      "answer": "## 解题过程\n\n设三个连续奇数分别为 $n-2$、$n$、$n+2$（其中 $n$ 为中间的奇数）。\n\n$$\\begin{aligned}\n(n-2) + n + (n+2) &= 51 \\\\\n3n &= 51 \\\\\nn &= \\boxed{17}\n\\end{aligned}$$\n\n**验证：** 15 + 17 + 19 = 51 ✓",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.6260999080259353,
+      "completion_tokens": 107,
+      "truncated": false
+    },
+    {
+      "name": "case7",
+      "prompt": "把 3/8 化成小数是多少？",
+      "answer": "## 将 3/8 化为小数\n\n用分子除以分母：\n\n$$3 \\div 8 = 0.375$$\n\n所以 **3/8 = 0.375**。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.3225528239272535,
+      "completion_tokens": 47,
+      "truncated": false
+    },
+    {
+      "name": "case8",
+      "prompt": "一个长方形周长 36 厘米，长是宽的 2 倍，面积是多少平方厘米？",
+      "answer": "# 求长方形面积\n\n## 设未知数\n\n设宽为 $x$ 厘米，则长为 $2x$ 厘米。\n\n## 由周长列方程\n\n$$2 \\times (长 + 宽) = 36$$\n$$2 \\times (2x + x) = 36$$\n$$6x = 36$$\n$$x = 6$$\n\n所以：宽 = 6 厘米，长 = 12 厘米。\n\n## 计算面积\n\n$$S = 长 \\times 宽 = 12 \\times 6 = \\boxed{72 \\text{ 平方厘米}}$$",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.8038789139827713,
+      "completion_tokens": 141,
+      "truncated": false
+    },
+    {
+      "name": "case9",
+      "prompt": "某数加上 5 再乘以 3 等于 36，这个数是多少？",
+      "answer": "# 解题过程\n\n设这个数为 $x$，根据题意列方程：\n\n$$(x + 5) \\times 3 = 36$$\n\n**逆向求解：**\n\n1. 两边除以 3：\n$$x + 5 = 12$$\n\n2. 两边减去 5：\n$$x = 7$$\n\n**验证：** $(7 + 5) \\times 3 = 12 \\times 3 = 36$ ✓\n\n**这个数是 7。**",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.607097264030017,
+      "completion_tokens": 111,
+      "truncated": false
+    }
+  ],
+  "code": [
+    {
+      "name": "case0",
+      "prompt": "写一个 Python 函数 `is_prime(n)`，要求处理 n<2 的情况。只输出代码。",
+      "answer": "```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    for i in range(3, int(n ** 0.5) + 1, 2):\n        if n % i == 0:\n            return False\n    return True\n```",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.4731857239967212,
+      "completion_tokens": 92,
+      "truncated": false
+    },
+    {
+      "name": "case1",
+      "prompt": "用 Python 写二分查找 `bsearch(arr, target)` 返回下标，找不到返回 -1。只输出代码。",
+      "answer": "```python\ndef bsearch(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.5173786650411785,
+      "completion_tokens": 94,
+      "truncated": false
+    },
+    {
+      "name": "case2",
+      "prompt": "下面这段代码有什么 bug？\n```python\ndef avg(xs):\n    return sum(xs)/len(xs)\n```\n说出问题并给出修法。",
+      "answer": "# 代码 Bug 分析\n\n```python\ndef avg(xs):\n    return sum(xs)/len(xs)\n```\n\n## 🐛 问题：空列表导致 `ZeroDivisionError`\n\n当传入一个**空序列** `[]` 时，`len(xs)` 为 `0`，除法会抛出异常：\n\n```python\n>>> avg([])\nZeroDivisionError: division by zero\n```\n\n---\n\n## ✅ 修复方案\n\n### 方案一：显式检查，抛出有意义的错误（推荐）\n\n```python\ndef avg(xs):\n    if not xs:\n        raise ValueError(\"average() arg is an empty sequence\")\n    return sum(xs) / len(xs)\n```\n\n> 这也是 Python 内置 `statistics.mean()` 的做法。\n\n### 方案二：返回默认值\n\n```python\ndef avg(xs, default=0):\n    return sum(xs) / len(xs) if xs else default\n```\n\n---\n\n## 🔍 其他潜在隐患（补充）\n\n| 隐患 | 说明 |\n|------|------|\n| **整数溢出** | 在 C",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 2.4767635450698435,
+      "completion_tokens": 430,
+      "truncated": false
+    },
+    {
+      "name": "case3",
+      "prompt": "写一个 SQL：查出每个部门工资最高的前 3 名员工（表 employees(id, name, dept, salary)）。",
+      "answer": "# 查出每个部门工资最高的前 3 名员工\n\n## 方法一：使用 `RANK()`（推荐）\n\n```sql\nSELECT id, name, dept, salary\nFROM (\n    SELECT *,\n           RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rk\n    FROM employees\n) t\nWHERE rk <= 3;\n```\n\n## 方法二：使用 `DENSE_RANK()`\n\n```sql\nSELECT id, name, dept, salary\nFROM (\n    SELECT *,\n           DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rk\n    FROM employees\n) t\nWHERE rk <= 3;\n```\n\n## 两种排名函数的区别\n\n假设某部门工资数据如下：`9000, 8000, 8000, 7000`\n\n| 函数 | 排名结果 | 说明 |\n|------|---------|------|\n| **`RANK()`** | 1, 2, 2, **4** | 并列占位，跳号（第4名直接跳到4） |\n| **`DENSE_RANK()`** | 1, 2, ",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 3.6454936219379306,
+      "completion_tokens": 690,
+      "truncated": false
+    },
+    {
+      "name": "case4",
+      "prompt": "用 Python 实现 LRU 缓存，要求 get/put 都是 O(1)。只输出代码。",
+      "answer": "```python\nclass Node:\n    __slots__ = ('key', 'val', 'prev', 'next')\n\n    def __init__(self, key=0, val=0):\n        self.key = key\n        self.val = val\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.map = {}\n        # 哨兵节点，避免边界判断\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node: Node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_to_front(self, node: No",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 1.9815067530144006,
+      "completion_tokens": 385,
+      "truncated": false
+    }
+  ],
+  "tool": [
+    {
+      "name": "single_tool",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "parallel_tools",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "no_tool_needed",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    },
+    {
+      "name": "required_param_missing",
+      "error": "HTTPError: HTTP Error 400: Bad Request"
+    }
+  ],
+  "chinese": [
+    {
+      "name": "case0",
+      "prompt": "用三句话解释什么是「闭包」，要面向初学者。",
+      "answer": "闭包就是一个\"携带着私人背包的函数\"。\n\n当一个内层函数引用了外层函数的变量时，即使外层函数已经执行完毕、本该销毁那些变量，内层函数依然能记住并访问它们——这些变量就像被装进了一个随身背包里，不会丢失。\n\n举个例子：`function makeCounter() { let count = 0; return function() { return ++count; } }` ——每次调用 `makeCounter()` 返回的那个函数，都能记住上次数到了几，因为 `count` 就在它的\"背包\"里。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.8889914229512215,
+      "completion_tokens": 118,
+      "truncated": false
+    },
+    {
+      "name": "case1",
+      "prompt": "「他差点没考上」和「他差点考上了」意思一样吗？为什么？",
+      "answer": "# 「他差点没考上」与「他差点考上了」\n\n这两句话**意思不同**，但都和汉语中独特的\"差点没VP\"现象有关。\n\n---\n\n## 逐一分析\n\n### 1.「他差点考上了」\n- **没考上。**\n- \"差点儿 + VP（肯定形式）\"= 某件**希望发生**的事几乎实现，但最终没有。\n- 说话人隐含态度：希望他考上。\n\n### 2.「他差点没考上」\n- **考上了。** ✅\n- \"差点儿 + 没 + VP（否定形式）\"当VP是**不希望发生**的事时 = 某件坏事几乎发生，但最终避免了。\n- 说话人隐含态度：考试很难/他很紧张，结果还是通过了。\n\n---\n\n## 为什么会出现这种看似矛盾的现象？\n\n关键在于汉语的一条语用规则：\n\n> **\"差点没VP\"只在VP是 desirable（ desirable = 说话人期望的、正面的）事件时才成立。**\n\n| 句子 | 是否自然 | 实际含义 |\n|------|---------|---------|\n| 他差点没考上 | ✅ 自然 | 考上了（\"没考上\"是不好的事，差点发生但没有） |\n| 他差点没死 | ✅ 自然 | 没死（逃过一劫） |\n| 他差点没下雨 | ❌ 不自然 | —（\"下雨\"不是谁期望的好事，不能说\"差点没下雨\"来表示下了） |\n\n所以当VP本身是正面事件（如\"考上\"）时：\n- **差点VP** → 没发生\n- **差点",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 2.991198933101259,
+      "completion_tokens": 441,
+      "truncated": false
+    },
+    {
+      "name": "case2",
+      "prompt": "把这句话改写得更正式：「这个方案我觉得不太行，得再想想。」",
+      "answer": "1. 经审慎考量，本方案尚存在若干不足之处，建议进一步研讨优化。\n2. 本人对该方案的可行性持保留意见，提议另行拟定替代方案以供讨论。\n3. 综合评估后认为，当前方案仍有待完善，宜组织相关人员再行论证。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 0.5364864269504324,
+      "completion_tokens": 62,
+      "truncated": false
+    },
+    {
+      "name": "case3",
+      "prompt": "「下雨了」在什么语境下可以是「别走了」的意思？举一个例子。",
+      "answer": "# 「下雨了」暗示「别走了」的语境\n\n这种用法通常出现在**双方已有离意或即将分别，但一方不好意思直接开口挽留**的情况下。说话人借\"下雨了\"这个客观事实来传递真实意图——**我希望你留下来**。这是一种典型的中文含蓄表达（间接言语行为）。\n\n---\n\n## 例子\n\n> 小明去朋友老张家住了一晚，第二天早上收拾东西准备告辞。\n>\n> 老张站在门口，看了看天，说了句：**\"……好像要下雨了。\"**\n>\n> 小明说：\"没事，我带伞了。\"\n>\n> 老张又说：\"雨这么大，等停了再走吧，吃了饭再走。\"\n>\n> 于是小明就留下来了。\n\n---\n\n在这个场景里，\"下雨了\"表面上是在陈述天气，实际上功能等同于**\"你别走了\"**。如果老张真的只是想提醒天气，他大可以直接说\"记得带伞\"；但他反复提及雨、并顺势提出\"吃完饭再走\"，说明这句话的真正交际目的是**挽留**。\n\n这类表达的成立需要几个条件：\n1. **存在\"走/留\"的选择**（对方确实打算离开）；\n2. **说话人有挽留意愿但不想直说**（碍于面子或文化习惯）；\n3. **听话人能结合语境推断出言外之意**（否则会被当作字面意思）。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 2.1962195470696315,
+      "completion_tokens": 302,
+      "truncated": false
+    },
+    {
+      "name": "case4",
+      "prompt": "写一副对联，上联「春风得意马蹄疾」，下联要工整。",
+      "answer": "上联：春風得意馬蹄疾\n下聯：夜雨歸心雁影長\n\n**对仗解析：**\n\n| 位置 | 上联 | 下联 | 词性/关系 |\n|------|------|------|-----------|\n| 1 | 春（名词·时令） | 夜（名词·时令） | ✅ |\n| 2 | 风（名词·天象） | 雨（名词·天象） | ✅ |\n| 3 | 得意（动宾结构） | 归心（动宾结构） | ✅ |\n| 4 | 马蹄（名词） | 雁影（名词） | ✅ |\n| 5 | 疾（形容词·快） | 长（形容词·远） | ✅，平仄相反 |\n\n**平仄方面：** 上联收\"疾\"（仄声），下联收\"长\"（平声），符合\"仄起平收\"的规则。\n\n**意境上：** 上联写春日策马、意气风发；下联写夜雨思归、旅雁悠长——一放一收，一疾一缓，动静相映。",
+      "reasoning_len": 0,
+      "passed": true,
+      "elapsed_s": 1.5237818679306656,
+      "completion_tokens": 255,
+      "truncated": false
+    }
+  ],
+  "longctx": [
+    {
+      "ctx": 8192,
+      "needle": "张伟的工号是 A7742。",
+      "want": "A7742",
+      "answer": "A7742",
+      "hit": true,
+      "elapsed_s": 0.8515728249913082,
+      "prompt_tokens": 6206
+    },
+    {
+      "ctx": 8192,
+      "needle": "项目代号是「深蓝计划」，启动于 2019 年 3 月。",
+      "want": "深蓝",
+      "answer": "「深蓝计划」",
+      "hit": true,
+      "elapsed_s": 0.8586908750003204,
+      "prompt_tokens": 6214
+    },
+    {
+      "ctx": 8192,
+      "needle": "会议室密码是 5 9 1 3。",
+      "want": "5913",
+      "answer": "5913",
+      "hit": true,
+      "elapsed_s": 0.5378905070247129,
+      "prompt_tokens": 6204
+    }
+  ],
+  "finished": "2026-12-05 14:19:06"
+}

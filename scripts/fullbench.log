@@ -1,0 +1,28 @@
+== A. 解码并发阶梯（思考均 OFF，同一台各占一卡）==
+  qwen4  c=1  聚合= 129.4 tok/s  单请求=129.5 tok/s  TTFT p50=0.11s
+  qwen4  c=4  聚合= 246.4 tok/s  单请求= 75.5 tok/s  TTFT p50=0.59s
+  qwen4  c=8  聚合= 504.2 tok/s  单请求= 74.8 tok/s  TTFT p50=0.35s
+  27b    c=1  聚合=  54.2 tok/s  单请求= 54.2 tok/s  TTFT p50=0.10s
+  27b    c=4  聚合= 182.1 tok/s  单请求= 54.2 tok/s  TTFT p50=0.14s
+  27b    c=8  聚合= 300.7 tok/s  单请求= 48.9 tok/s  TTFT p50=0.26s
+
+== B. prefill 吞吐（~12K token 输入）==
+  qwen4  prefill 9022 tok → 5309.4 tok/s (墙钟 1.7s)
+  27b    prefill 9011 tok → 2803.6 tok/s (墙钟 3.2s)
+
+== C. 长上下文 needle（greedy, thinking off）==
+  qwen4  ctx=8192 A7742: HIT (0.8s, prompt=6206)
+  qwen4  ctx=8192 5913: HIT (0.5s, prompt=6204)
+  qwen4  ctx=24576 A7742: HIT (1.4s, prompt=18518)
+  qwen4  ctx=24576 5913: HIT (1.5s, prompt=18516)
+  27b    ctx=8192 A7742: HIT (2.0s, prompt=6195)
+  27b    ctx=8192 5913: HIT (1.5s, prompt=6193)
+  27b    ctx=24576 A7742: HIT (3.8s, prompt=18507)
+  27b    ctx=24576 5913: HIT (3.7s, prompt=18505)
+
+== D. 资源足迹（测完后瞬时）==
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+---
+               total        used        free      shared  buff/cache   available
+Mem:             251          57           2          70         191         121
