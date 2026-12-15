@@ -75,3 +75,24 @@ results/   聚合结果：paired_*.json（三臂逐 clip×轮）、text_q4_*.jso
 ## 隐私
 
 原始监控帧（≈13,451 张）与视频**未上传**；结果 JSON 中的位置/项目名已脱敏（`site_data`）。
+
+---
+
+## 引用（被替换对象的出处）
+
+本评测所在的复核环节使用 **OmniJev** —— 面向工业安全判识（JEV）的视觉小模型（Qwen3.5-2B 底座 + 决策适配器）：
+
+- OmniJev 代码与发布：<https://github.com/tinnel123666888/OmniJev>（v1.1）
+- 权重（我们管线所用）：<https://huggingface.co/tinnel123/OmniJev-2B>（本地锚定 adapter commit `52838b37003f`，base `Qwen/Qwen3.5-2B`）
+
+⚠️ 撞名提示：HuggingFace/GitHub 上另有一个新加坡团队的 `OmniJev/OneJev` 项目与本管线**无关**（零血缘，已逐文件核对）。
+
+对照臂的两个通用 VLM 均来自 Qwen 团队（<https://huggingface.co/Qwen>）：Qwen3.5-27B 与 Qwen4-35B-A3B（FP8 量化为本地自做）。
+Serving 使用 vLLM（<https://github.com/vllm-project/vllm>）。
+
+## 致谢
+
+- 感谢 **OmniJev 作者 Tianrun Xu**（`tinnel123666888`）开源了模型、训练配方与 v1.1 评测报告 ——
+  本仓库的三臂对照正是在「OmniJev 小模型 / 27B 通用大模型 / Qwen4-35B」这条取舍线上做决策的延伸。
+- 感谢社区第三方评测工作台 `shapsider/OmniJev` 的独立对照数据（与我们结论方向一致）。
+- 评测数据为工业现场安全视频，因隐私未随仓库发布；结果 JSON 已脱敏（无人员/公司标识）。
